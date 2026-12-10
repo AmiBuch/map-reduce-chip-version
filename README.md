@@ -5,7 +5,7 @@ Four copies of an RV32I processor, built for ECE 552 Project 7, run MapReduce jo
 - **Tier 1:** a central scheduler that hands out tasks as *leases* with *fencing epochs*. It re-queues the work of cores that stop sending *heartbeats* and lets idle cores *steal* work.
 - **Tier 2:** the central scheduler is replaced by a *ring* of per-core queue units, so the chip also survives losing a piece of the scheduler.
 
-Headline results (all in simulation): several hundred fault-injected runs, every one bit-exact, including runs where 3 of the 4 cores died. The fault-tolerance logic adds no cycles when nothing fails, and four cores run 3.8 to 3.9 times faster than one. The full write-up is [`report/report.tex`](report/report.tex).
+Headline results (all in simulation): several hundred fault-injected runs, every one bit-exact, including runs where 3 of the 4 cores died. The fault-tolerance logic adds no cycles when nothing fails, and four cores run 3.8 to 3.9 times faster than one.
 
 ---
 
@@ -199,14 +199,12 @@ The build fails on any instruction outside RV32I, any helper-library call, any m
 | `ver_t2/` | explicit-state model checker for the tier 2 ring protocol |
 | `scripts/` | runners for every test, campaign and comparison |
 | `results/` | raw (`*.jsonl`) and summarised (`summary.md`) measurements |
-| `docs/` | specifications (`SPEC.md`, `SPEC_T2.md`), decision record, journal, analysis notes, related-work audit |
-| `report/` | the LaTeX report, bibliography and figures (see `report/README.md` to build it) |
 | `rtl/ext/`, `scripts/ext/` | an *unfinished, unverified* extension for cores that compute wrong values; not used by anything above |
 
-The memory map, scheduler registers and token format are specified in [`docs/SPEC.md`](docs/SPEC.md) (tier 1) and [`docs/SPEC_T2.md`](docs/SPEC_T2.md) (tier 2).
 
 ---
 
 ## Credits
 
-The RV32I core is the ECE 552 Project 7 processor built by Ami Buch, Aditya Raj and Sunghwan Cho. The multicore, schedulers, software and verification were built on top of it, and the original core files are not modified. The project draws on MapReduce (Dean and Ghemawat), leases (Gray and Cheriton), failure detectors (Chandra and Toueg), fencing tokens (Burrows; Kleppmann) and Architect Labs' Frostbite. Full references are in the report.
+The RV32I core is the ECE 552 Project 7 processor built by Ami Buch. The multicore, schedulers, software and verification were built on top of it, and the original core files are not modified. The project draws on MapReduce (Dean and Ghemawat), leases (Gray and Cheriton), failure detectors (Chandra and Toueg), fencing tokens (Burrows; Kleppmann) and Architect Labs' Frostbite. Full references are in the report.[MapReduceChip.pdf](https://github.com/user-attachments/files/36185243/MapReduceChip.pdf)
+
