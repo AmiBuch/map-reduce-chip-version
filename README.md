@@ -1,6 +1,6 @@
 # Fault-Tolerant Four-Core MapReduce Chip
 
-Four copies of an RV32I processor, built by a three-person team for ECE 552 Project 7, run MapReduce jobs (word count and parallel sort) under a hardware scheduler. The job still finishes with **bit-exact output** when cores crash or slow down partway through.
+Four copies of an RV32I processor, built for ECE 552 Project 7, run MapReduce jobs (word count and parallel sort) under a hardware scheduler. The job still finishes with **bit-exact output** when cores crash or slow down partway through.
 
 - **Tier 1:** a central scheduler that hands out tasks as *leases* with *fencing epochs*. It re-queues the work of cores that stop sending *heartbeats* and lets idle cores *steal* work.
 - **Tier 2:** the central scheduler is replaced by a *ring* of per-core queue units, so the chip also survives losing a piece of the scheduler.
