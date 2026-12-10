@@ -1,0 +1,27 @@
+{
+ "seed": 38,
+ "kinds": [
+  "forger",
+  "forger",
+  "dup",
+  "forger"
+ ],
+ "cfg_ntasks": [
+  8,
+  0,
+  0,
+  0
+ ],
+ "crash_at": {},
+ "name": "rand_38",
+ "LEASE": 40,
+ "cycles": 119,
+ "semantics": {
+  "expire_ge": false,
+  "strict_token": true,
+  "adv_delay": 0
+ },
+ "start_cycle": 27,
+ "phase_cycles": [],
+ "end_cycle": 77
+}

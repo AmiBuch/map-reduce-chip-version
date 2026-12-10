@@ -1,0 +1,88 @@
+# s_n4_c2t
+config: N4 ph3 cr2(tile) sweep=strict st=lost
+states=4000001 edges=15145844 maxdepth=17 explore=222.8s TRUNCATED
+max FIFO occupancy per link: 0->1:4, 0->2:4, 1->2:4, 1->3:4, 2->3:4, 2->0:4, 3->0:4, 3->1:4
+events: dup=24981, gift_dead_thief=74766, msglost_lost=1174375, msglost_nolink=1584, sweep=269215, takeover=470482
+safety T-S1..T-S4 + loss classification: no violation
+
+task-loss events (task no longer held by any live mechanism):
+ - K1 owned by crashed tile, SNAPSHOT not yet sent: 357387 edges
+ - K1b owned by crashed tile, its successor link broken: 216771 edges
+ - K2 STEAL_RESP in FIFO of crashed tile: 396943 edges
+ - K3 STEAL_RESP in flight to crashed thief: 209101 edges
+ - K3b victim gives task to a dead thief: 30090 edges
+ - K4 STEAL_RESP sent to dead successor (DEAD not yet known): 125863 edges
+ - K5 held only in SHADOW of crashed tile (pending takeover): 35200 edges
+ - K5 in SNAPSHOT from dead pred in FIFO of crashed tile: 7192 edges
+ - K7 no physical link to successor: 139 edges
+
+  shortest example for [K1 owned by crashed tile, SNAPSHOT not yet sent], task g0:
+   1. T0 TILE CRASH
+
+  shortest example for [K1b owned by crashed tile, its successor link broken], task g0:
+   1. T1 TILE CRASH
+   2. T0 TILE CRASH
+
+  shortest example for [K2 STEAL_RESP in FIFO of crashed tile], task g0:
+   1. T3 core TASK -> WAIT, starts steal: STEAL_REQ(T3) -> T0 [ok]
+   2. T0 recv STEAL_REQ(T3) from T3: victim gives g0, sends STEAL_RESP(T3,g0) -> T1 [ok]
+   3. T1 TILE CRASH
+
+  shortest example for [K3 STEAL_RESP in flight to crashed thief], task g0:
+   1. T3 core TASK -> WAIT, starts steal: STEAL_REQ(T3) -> T0 [ok]
+   2. T0 recv STEAL_REQ(T3) from T3: victim gives g0, sends STEAL_RESP(T3,g0) -> T1 [ok]
+   3. T3 TILE CRASH
+
+  shortest example for [K3b victim gives task to a dead thief], task g0:
+   1. T3 core TASK -> WAIT, starts steal: STEAL_REQ(T3) -> T0 [ok]
+   2. T3 TILE CRASH
+   3. T0 recv STEAL_REQ(T3) from T3: victim gives g0, sends STEAL_RESP(T3,g0) -> T1 [ok]
+
+  shortest example for [K4 STEAL_RESP sent to dead successor (DEAD not yet known)], task g0:
+   1. T1 TILE CRASH
+   2. T3 core TASK -> WAIT, starts steal: STEAL_REQ(T3) -> T0 [ok]
+   3. T0 recv STEAL_REQ(T3) from T3: victim gives g0, sends STEAL_RESP(T3,g0) -> T1 [lost]
+
+  shortest example for [K5 held only in SHADOW of crashed tile (pending takeover)], task g0:
+   1. T0 sends SNAPSHOT({g0}) -> T1 [ok]
+   2. T1 recv SNAPSHOT({g0}) from T0: SHADOW := {g0}
+   3. T0 TILE CRASH
+   4. T1 TILE CRASH
+
+  shortest example for [K5 in SNAPSHOT from dead pred in FIFO of crashed tile], task g0:
+   1. T0 core TASK -> grant g0
+   2. T3 core TASK -> WAIT, starts steal: STEAL_REQ(T3) -> T0 [ok]
+   3. T0 recv STEAL_REQ(T3) from T3: no spare, forward -> T1 [ok]
+   4. T0 sends SNAPSHOT({g0}) -> T1 [ok]
+   5. T0 TILE CRASH
+   6. T1 TILE CRASH
+
+  shortest example for [K7 no physical link to successor], task g0:
+   1. T1 TILE CRASH
+   2. T2 TILE CRASH
+   3. T3 WATCH TIMEOUT (pred dead) on T2: takeover OWN |= SHADOW&~DONE = {}, pred=1, queue DEAD(2)
+   4. T3 sends DEAD(2) -> T0 [ok]
+   5. T0 recv DEAD(2,from 3) from T3: forward -> T1 [lost]
+   6. T3 WATCH TIMEOUT (pred dead) on T1: takeover OWN |= SHADOW&~DONE = {}, pred=0, queue DEAD(1)
+   7. T3 sends DEAD(1) -> T0 [ok]
+   8. T0 recv DEAD(1,from 3) from T3: succ := T3 (skip link), own_dirty
+   9. T3 core TASK -> WAIT, starts steal: STEAL_REQ(T3) -> T0 [ok]
+  10. T0 recv STEAL_REQ(T3) from T3: victim gives g0, sends STEAL_RESP(T3,g0) -> T3 [nolink]
+
+shortest trace to first "dup" event:
+   1. T0 core TASK -> grant g0
+   2. T1 TILE CRASH
+   3. T3 core TASK -> WAIT, starts steal: STEAL_REQ(T3) -> T0 [ok]
+   4. T0 recv STEAL_REQ(T3) from T3: no spare, forward -> T1 [lost]
+   5. T3 STEAL_TIMEOUT
+   6. T3 SWEEP: OWN |= {g0,g1,g2}
+   7. T3 core TASK -> grant g0
+   8. T0 core DONE(g0) accepted
+   9. T3 core DONE(g0) accepted (DUPLICATE)
+
+shortest trace to first "sweep" event:
+   1. T0 TILE CRASH
+   2. T3 core TASK -> WAIT, starts steal: STEAL_REQ(T3) -> T0 [lost]
+   3. T3 STEAL_TIMEOUT
+   4. T3 SWEEP: OWN |= {g0,g1,g2}
+total 223.1s

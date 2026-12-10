@@ -1,0 +1,37 @@
+# s_n4_c0
+config: N4 ph4 cr0 sweep=strict st=lost
+states=4000001 edges=12465774 maxdepth=26 explore=333.2s TRUNCATED
+max FIFO occupancy per link: 0->1:4, 0->2:0, 1->2:4, 1->3:0, 2->3:4, 2->0:0, 3->0:4, 3->1:0
+events: dup=54400, sweep=86695
+safety T-S1..T-S4 + loss classification: no violation
+no task-loss event
+
+shortest trace to first "dup" event:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T1 core TASK -> grant g1
+   5. T1 recv STEAL_REQ(T0) from T0: no spare, forward -> T2 [ok]
+   6. T2 core TASK -> grant g2
+   7. T2 recv STEAL_REQ(T0) from T1: no spare, forward -> T3 [ok]
+   8. T3 core TASK -> grant g3
+   9. T3 recv STEAL_REQ(T0) from T2: no spare, forward -> T0 [ok]
+  10. T0 recv STEAL_REQ(T0) from T3: own request back -> ring empty
+  11. T0 SWEEP: OWN |= {g1,g2,g3}
+  12. T0 core TASK -> grant g1
+  13. T0 core DONE(g1) accepted
+  14. T1 core DONE(g1) accepted (DUPLICATE)
+
+shortest trace to first "sweep" event:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T1 core TASK -> grant g1
+   5. T1 recv STEAL_REQ(T0) from T0: no spare, forward -> T2 [ok]
+   6. T2 core TASK -> grant g2
+   7. T2 recv STEAL_REQ(T0) from T1: no spare, forward -> T3 [ok]
+   8. T3 core TASK -> grant g3
+   9. T3 recv STEAL_REQ(T0) from T2: no spare, forward -> T0 [ok]
+  10. T0 recv STEAL_REQ(T0) from T3: own request back -> ring empty
+  11. T0 SWEEP: OWN |= {g1,g2,g3}
+total 333.6s

@@ -1,0 +1,9 @@
+
+build/wordcount_nohb/wordcount.elf:     file format elf32-littleriscv
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         00000340  00000000  00000000  00001000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .rodata       00000030  00000340  00000340  00001340  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA

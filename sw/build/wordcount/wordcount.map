@@ -1,0 +1,67 @@
+
+Discarded input sections
+
+ .riscv.attributes
+                0x00000000       0x1a /tmp/ccFjYMfs.o
+ .comment       0x00000000       0x10 /tmp/ccRWGsxX.o
+ .note.GNU-stack
+                0x00000000        0x0 /tmp/ccRWGsxX.o
+ .riscv.attributes
+                0x00000000       0x1c /tmp/ccRWGsxX.o
+ .comment       0x00000000       0x10 /tmp/ccgZ0ZpZ.o
+ .note.GNU-stack
+                0x00000000        0x0 /tmp/ccgZ0ZpZ.o
+ .riscv.attributes
+                0x00000000       0x1c /tmp/ccgZ0ZpZ.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+IMAGE            0x00000000         0x00008000         xr
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /tmp/ccFjYMfs.o
+LOAD /tmp/ccRWGsxX.o
+LOAD /tmp/ccgZ0ZpZ.o
+
+.text           0x00000000      0x374
+ *(.text.init)
+ .text.init     0x00000000       0x24 /tmp/ccFjYMfs.o
+                0x00000000                _start
+ *(.text .text.*)
+ .text          0x00000024        0x0 /tmp/ccFjYMfs.o
+ .text          0x00000024        0x0 /tmp/ccRWGsxX.o
+ .text.startup  0x00000024       0xf4 /tmp/ccRWGsxX.o
+                0x00000024                main
+ .text          0x00000118      0x25c /tmp/ccgZ0ZpZ.o
+                0x000002ec                job_task
+
+.rodata         0x00000374       0x30
+ *(.rodata .rodata.*)
+ .rodata        0x00000374       0x30 /tmp/ccgZ0ZpZ.o
+                0x00000374                JOB
+ *(.srodata .srodata.*)
+
+.data           0x000003a4        0x0
+ *(.data .data.*)
+ .data          0x000003a4        0x0 /tmp/ccFjYMfs.o
+ .data          0x000003a4        0x0 /tmp/ccRWGsxX.o
+ .data          0x000003a4        0x0 /tmp/ccgZ0ZpZ.o
+ *(.sdata .sdata.*)
+
+.bss            0x000003a4        0x0
+ *(.bss .bss.*)
+ .bss           0x000003a4        0x0 /tmp/ccFjYMfs.o
+ .bss           0x000003a4        0x0 /tmp/ccRWGsxX.o
+ .bss           0x000003a4        0x0 /tmp/ccgZ0ZpZ.o
+ *(.sbss .sbss.*)
+ *(COMMON)
+
+/DISCARD/
+ *(.comment)
+ *(.note.*)
+ *(.riscv.attributes)
+ *(.eh_frame*)
+OUTPUT(build/wordcount/wordcount.elf elf32-littleriscv)

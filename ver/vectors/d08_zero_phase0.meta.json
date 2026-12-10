@@ -1,0 +1,14 @@
+{
+ "desc": "PH_NTASKS[0] == 0: the job ends at START",
+ "name": "d08_zero_phase0",
+ "LEASE": 50,
+ "cycles": 15,
+ "semantics": {
+  "expire_ge": false,
+  "strict_token": true,
+  "adv_delay": 0
+ },
+ "start_cycle": 12,
+ "phase_cycles": [],
+ "end_cycle": 12
+}

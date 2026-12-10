@@ -1,0 +1,13 @@
+{
+ "job": "sort",
+ "variant": "edge",
+ "seed": 552,
+ "desc": "boundary values, duplicates, class 2 empty, reversed and constant chunks",
+ "class_counts": [
+  1039,
+  1310,
+  0,
+  1747
+ ],
+ "golden_words": 8196
+}

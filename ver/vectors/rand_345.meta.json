@@ -1,0 +1,27 @@
+{
+ "seed": 345,
+ "kinds": [
+  "dup",
+  "abandoner",
+  "dup",
+  "good"
+ ],
+ "cfg_ntasks": [
+  0,
+  7,
+  0,
+  0
+ ],
+ "crash_at": {},
+ "name": "rand_345",
+ "LEASE": 20,
+ "cycles": 108,
+ "semantics": {
+  "expire_ge": false,
+  "strict_token": true,
+  "adv_delay": 0
+ },
+ "start_cycle": 38,
+ "phase_cycles": [],
+ "end_cycle": 38
+}

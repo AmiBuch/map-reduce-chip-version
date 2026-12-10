@@ -1,0 +1,29 @@
+{
+ "seed": 268,
+ "kinds": [
+  "good",
+  "crash",
+  "forger",
+  "slow"
+ ],
+ "cfg_ntasks": [
+  54,
+  0,
+  0,
+  0
+ ],
+ "crash_at": {
+  "1": 6145
+ },
+ "name": "rand_268",
+ "LEASE": 100,
+ "cycles": 970,
+ "semantics": {
+  "expire_ge": false,
+  "strict_token": true,
+  "adv_delay": 0
+ },
+ "start_cycle": 14,
+ "phase_cycles": [],
+ "end_cycle": 754
+}

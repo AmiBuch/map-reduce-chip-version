@@ -1,0 +1,27 @@
+{
+ "seed": 360,
+ "kinds": [
+  "hb",
+  "forger",
+  "mixed",
+  "slow"
+ ],
+ "cfg_ntasks": [
+  64,
+  0,
+  0,
+  0
+ ],
+ "crash_at": {},
+ "name": "rand_360",
+ "LEASE": 12,
+ "cycles": 457,
+ "semantics": {
+  "expire_ge": false,
+  "strict_token": true,
+  "adv_delay": 0
+ },
+ "start_cycle": 47,
+ "phase_cycles": [],
+ "end_cycle": 433
+}

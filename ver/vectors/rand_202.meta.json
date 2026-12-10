@@ -1,0 +1,34 @@
+{
+ "seed": 202,
+ "kinds": [
+  "forger",
+  "crash",
+  "crash",
+  "mixed"
+ ],
+ "cfg_ntasks": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "crash_at": {
+  "1": 267,
+  "2": 98
+ },
+ "name": "rand_202",
+ "LEASE": 40,
+ "cycles": 156,
+ "semantics": {
+  "expire_ge": false,
+  "strict_token": true,
+  "adv_delay": 0
+ },
+ "start_cycle": 41,
+ "phase_cycles": [
+  59,
+  78,
+  98
+ ],
+ "end_cycle": 113
+}

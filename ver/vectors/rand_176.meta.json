@@ -1,0 +1,29 @@
+{
+ "seed": 176,
+ "kinds": [
+  "good",
+  "dup",
+  "forger",
+  "forger"
+ ],
+ "cfg_ntasks": [
+  1,
+  1,
+  0,
+  0
+ ],
+ "crash_at": {},
+ "name": "rand_176",
+ "LEASE": 8,
+ "cycles": 86,
+ "semantics": {
+  "expire_ge": false,
+  "strict_token": true,
+  "adv_delay": 0
+ },
+ "start_cycle": 43,
+ "phase_cycles": [
+  56
+ ],
+ "end_cycle": 62
+}

@@ -1,0 +1,13 @@
+{
+ "G": 7368,
+ "G_run": "sort-uniform-inf",
+ "L_ref": 15000,
+ "G_per_run": {
+  "wordcount-uniform-inf": 6976,
+  "wordcount-skewed-inf": 7060,
+  "sort-uniform-inf": 7368,
+  "sort-skewed-inf": 7294
+ },
+ "rule": "L_ref = ceil(2*G/1000)*1000; G = largest sign-of-life gap (grant/HEARTBEAT/DONE) of any core in the fault-free lease-2^31 runs of stage g",
+ "when": "2026-12-06T16:10:55"
+}

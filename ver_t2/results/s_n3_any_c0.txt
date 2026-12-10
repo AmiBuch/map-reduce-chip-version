@@ -1,0 +1,26 @@
+# s_n3_any_c0
+config: N3 ph3 cr0 sweep=strict st=any
+states=4000004 edges=11194709 maxdepth=19 explore=186.3s TRUNCATED
+max FIFO occupancy per link: 0->1:4, 0->2:0, 1->2:4, 1->0:0, 2->0:4, 2->1:0
+events: dup=69161, sweep=689548
+safety T-S1..T-S4 + loss classification: no violation
+no task-loss event
+
+shortest trace to first "dup" event:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T0 STEAL_TIMEOUT
+   5. T0 SWEEP: OWN |= {g1,g2}
+   6. T0 core TASK -> grant g1
+   7. T1 core TASK -> grant g1
+   8. T0 core DONE(g1) accepted
+   9. T1 core DONE(g1) accepted (DUPLICATE)
+
+shortest trace to first "sweep" event:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T0 STEAL_TIMEOUT
+   5. T0 SWEEP: OWN |= {g1,g2}
+total 186.6s

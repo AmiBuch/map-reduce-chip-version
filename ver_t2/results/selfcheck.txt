@@ -1,0 +1,5 @@
+B1 (R-T1 order inverted: victim sends SNAPSHOT before STEAL_RESP): expected LOSS-UNEXPECTED; with bug: ['LOSS-UNEXPECTED'] (1566362 states); without bug: none (464843 states) -> CAUGHT
+B2 (thief forgets own_dirty after it receives a stolen task): expected LOSS-UNEXPECTED; with bug: ['LOSS-UNEXPECTED'] (466795 states); without bug: none (464843 states) -> CAUGHT
+B3 (grant without the DONE check (TASK step 5 skipped)): expected T-S4; with bug: ['T-S4'] (2381593 states); without bug: none (464843 states) -> CAUGHT
+B4 (phase advance when one task of the phase is still missing): expected T-S2; with bug: ['T-S1', 'T-S2'] (1665134 states); without bug: none (372522 states) -> CAUGHT
+B5 (DONE accepted without a matching lease): expected T-S3; with bug: ['T-S3'] (307483 states); without bug: none (737368 states) -> CAUGHT

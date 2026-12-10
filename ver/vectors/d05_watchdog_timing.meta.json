@@ -1,0 +1,14 @@
+{
+ "desc": "lease valid g..g+L; expiry at g+L+1; DONE at g+L+1 wins; DONE at g+L+2 stale; false suspicion",
+ "name": "d05_watchdog_timing",
+ "LEASE": 10,
+ "cycles": 45,
+ "semantics": {
+  "expire_ge": false,
+  "strict_token": true,
+  "adv_delay": 0
+ },
+ "start_cycle": 12,
+ "phase_cycles": [],
+ "end_cycle": 43
+}

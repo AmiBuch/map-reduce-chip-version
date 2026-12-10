@@ -1,0 +1,29 @@
+{
+ "seed": 58,
+ "kinds": [
+  "abandoner",
+  "dup",
+  "hb",
+  "good"
+ ],
+ "cfg_ntasks": [
+  2,
+  2,
+  0,
+  0
+ ],
+ "crash_at": {},
+ "name": "rand_58",
+ "LEASE": 100,
+ "cycles": 1029,
+ "semantics": {
+  "expire_ge": false,
+  "strict_token": true,
+  "adv_delay": 0
+ },
+ "start_cycle": 44,
+ "phase_cycles": [
+  481
+ ],
+ "end_cycle": 778
+}

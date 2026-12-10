@@ -1,0 +1,13 @@
+{
+ "job": "sort",
+ "variant": "skewed",
+ "seed": 552,
+ "desc": "classes 0..3 with weights 55/25/15/5, 30% from a 300-value pool",
+ "class_counts": [
+  2263,
+  1039,
+  585,
+  209
+ ],
+ "golden_words": 8196
+}

@@ -1,0 +1,89 @@
+== stage ff
+  [1/4] ff:wordcount-uniform-Lref PASS cycles=184183 exp=0 mism=0 59.3s
+  [2/4] ff:wordcount-skewed-Lref PASS cycles=213854 exp=0 mism=0 75.3s
+  [3/4] ff:sort-uniform-Lref PASS cycles=443579 exp=0 mism=0 146.2s
+  [4/4] ff:sort-skewed-Lref PASS cycles=700779 exp=0 mism=0 217.9s
+== stage ff done in 218 s
+== stage e5
+  [1/6] e5:wordcount-c-nohb-inf PASS cycles=183719 exp=0 mism=0 80.1s
+  [2/6] e5:wordcount-a-Lref PASS cycles=184183 exp=0 mism=0 84.0s
+  [3/6] e5:wordcount-b-inf PASS cycles=184183 exp=0 mism=0 99.3s
+  [4/6] e5:sort-a-Lref PASS cycles=443579 exp=0 mism=0 168.4s
+  [5/6] e5:sort-b-inf PASS cycles=443579 exp=0 mism=0 170.2s
+  [6/6] e5:sort-c-nohb-inf PASS cycles=439155 exp=0 mism=0 188.9s
+== stage e5 done in 189 s
+== stage e2
+  [1/8] e2:wordcount-n4-intv2 PASS cycles=201249 exp=0 mism=0 81.6s
+  [2/8] e2:wordcount-n4 PASS cycles=184183 exp=0 mism=0 97.8s
+  [3/8] e2:wordcount-n2 PASS cycles=362660 exp=0 mism=0 110.9s
+  [4/8] e2:wordcount-n1 PASS cycles=720678 exp=0 mism=0 164.3s
+  [5/8] e2:sort-n4 PASS cycles=443579 exp=0 mism=0 202.6s
+  [6/8] e2:sort-n2 PASS cycles=848375 exp=0 mism=0 214.4s
+  [7/8] e2:sort-n4-intv2 PASS cycles=500305 exp=0 mism=0 236.7s
+  [8/8] e2:sort-n1 PASS cycles=1670060 exp=0 mism=0 289.7s
+== stage e2 done in 290 s
+== stage e6
+  [1/6] e6:wordcount-uniform-n4 PASS cycles=184183 exp=0 mism=0 69.3s
+  [2/6] e6:wordcount-uniform-n3 PASS cycles=266137 exp=0 mism=0 95.7s
+  [3/6] e6:wordcount-skewed-n4 PASS cycles=213854 exp=0 mism=0 95.8s
+  [4/6] e6:sort-uniform-n4 PASS cycles=443579 exp=0 mism=0 168.6s
+  [5/6] e6:sort-uniform-n3 PASS cycles=733920 exp=0 mism=0 212.6s
+  [6/6] e6:sort-skewed-n4 PASS cycles=700779 exp=0 mism=0 271.9s
+== stage e6 done in 272 s
+== stage e1pilot
+  [1/20] e1:wordcount-uniform-k1-r00 PASS cycles=209160 exp=1 mism=0 122.3s
+  [2/20] e1:wordcount-uniform-k1-r03 PASS cycles=247998 exp=1 mism=0 135.0s
+  [3/20] e1:wordcount-skewed-k1-r02 PASS cycles=239472 exp=1 mism=0 135.7s
+  [4/20] e1:wordcount-uniform-k1-r04 PASS cycles=240859 exp=1 mism=0 136.0s
+  [5/20] e1:wordcount-uniform-k1-r01 PASS cycles=247313 exp=1 mism=0 138.0s
+  [6/20] e1:wordcount-uniform-k1-r02 PASS cycles=209159 exp=1 mism=0 138.0s
+  [7/20] e1:wordcount-skewed-k1-r00 PASS cycles=249507 exp=1 mism=0 143.7s
+  [8/20] e1:wordcount-skewed-k1-r01 PASS cycles=298096 exp=1 mism=0 177.7s
+  [9/20] e1:wordcount-skewed-k1-r03 PASS cycles=287697 exp=1 mism=0 154.4s
+  [10/20] e1:wordcount-skewed-k1-r04 PASS cycles=253102 exp=1 mism=0 143.1s
+  [11/20] e1:sort-uniform-k1-r00 PASS cycles=688719 exp=1 mism=0 398.8s
+  [12/20] e1:sort-uniform-k1-r01 PASS cycles=734470 exp=1 mism=0 402.2s
+  [13/20] e1:sort-uniform-k1-r03 PASS cycles=643070 exp=1 mism=0 404.1s
+  [14/20] e1:sort-uniform-k1-r02 PASS cycles=651773 exp=1 mism=0 407.6s
+  [15/20] e1:sort-uniform-k1-r04 PASS cycles=651773 exp=1 mism=0 406.9s
+  [16/20] e1:sort-skewed-k1-r01 PASS cycles=700779 exp=0 mism=0 385.4s
+  [17/20] e1:sort-skewed-k1-r02 PASS cycles=791684 exp=1 mism=0 406.9s
+  [18/20] e1:sort-skewed-k1-r00 PASS cycles=911875 exp=1 mism=0 513.4s
+  [19/20] e1:sort-skewed-k1-r04 PASS cycles=700779 exp=0 mism=0 259.9s
+  [20/20] e1:sort-skewed-k1-r03 PASS cycles=755817 exp=1 mism=0 269.1s
+== stage e1pilot done in 804 s
+== stage e3pilot
+  [1/21] e3:x1-ff PASS cycles=184183 exp=0 mism=0 125.5s
+  [2/21] e3:x1-slow1D4 PASS cycles=308908 exp=4 mism=0 121.9s
+  [3/21] e3:x0.5-kill2-p1f0.5 TIMEOUT cycles=736732 exp=123 mism=1729 375.4s
+  [4/21] e3:x0.5-kill2-p0f0.6 TIMEOUT cycles=736732 exp=119 mism=1729 376.7s
+  [5/21] e3:x0.5-kill2-p0f0.8 TIMEOUT cycles=736732 exp=121 mism=1729 391.3s
+  [6/21] e3:x0.5-kill2-p0f0.4 TIMEOUT cycles=736732 exp=118 mism=1729 396.4s
+  [7/21] e3:x0.5-kill2-p0f0.2 TIMEOUT cycles=736732 exp=116 mism=1729 397.2s
+  [8/21] e3:x1-kill2-p0f0.2 PASS cycles=266236 exp=1 mism=0 155.0s
+  [9/21] e3:x0.5-slow1D4 TIMEOUT cycles=736732 exp=124 mism=1729 434.0s
+  [10/21] e3:x0.5-ff TIMEOUT cycles=736732 exp=152 mism=1729 542.8s
+  [11/21] e3:x1-kill2-p0f0.4 PASS cycles=247429 exp=1 mism=0 168.2s
+  [12/21] e3:x1-kill2-p0f0.6 PASS cycles=247474 exp=1 mism=0 171.9s
+  [13/21] e3:x4-ff PASS cycles=184183 exp=0 mism=0 153.2s
+  [14/21] e3:x1-kill2-p1f0.5 PASS cycles=209063 exp=1 mism=0 159.7s
+  [15/21] e3:x1-kill2-p0f0.8 PASS cycles=228415 exp=1 mism=0 167.4s
+  [16/21] e3:x4-slow1D4 PASS cycles=308650 exp=0 mism=0 202.0s
+  [17/21] e3:x4-kill2-p0f0.2 PASS cycles=266236 exp=1 mism=0 172.6s
+  [18/21] e3:x4-kill2-p0f0.6 PASS cycles=247474 exp=1 mism=0 134.4s
+  [19/21] e3:x4-kill2-p1f0.5 PASS cycles=219722 exp=1 mism=0 132.5s
+  [20/21] e3:x4-kill2-p0f0.8 PASS cycles=228415 exp=1 mism=0 134.5s
+  [21/21] e3:x4-kill2-p0f0.4 PASS cycles=247429 exp=1 mism=0 140.4s
+== stage e3pilot done in 683 s
+== stage selfcheck
+  [1/6] selfcheck:determinism-1 PASS cycles=184183 exp=0 mism=0 114.8s
+  [2/6] selfcheck:altered-golden FAIL cycles=184183 exp=0 mism=1 115.7s
+  [3/6] selfcheck:determinism-2 PASS cycles=184183 exp=0 mism=0 116.6s
+  [4/6] selfcheck:nomon PASS cycles=184183 exp=0 mism=0 118.3s
+  [5/6] selfcheck:determinism-kill-2 PASS cycles=249398 exp=1 mism=0 125.7s
+  [6/6] selfcheck:determinism-kill-1 PASS cycles=249398 exp=1 mism=0 125.7s
+  altered golden copy deleted: True
+  altered-golden verdict: FAIL mismatches: 1
+  cycles det1/det2/nomon: [184183, 184183, 184183]
+  cycles kill-1/kill-2: [249398, 249398]
+== stage selfcheck done in 126 s

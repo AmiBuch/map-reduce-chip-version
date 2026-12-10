@@ -1,0 +1,30 @@
+{
+ "seed": 265,
+ "kinds": [
+  "good",
+  "forger",
+  "slow",
+  "abandoner"
+ ],
+ "cfg_ntasks": [
+  7,
+  4,
+  21,
+  0
+ ],
+ "crash_at": {},
+ "name": "rand_265",
+ "LEASE": 40,
+ "cycles": 653,
+ "semantics": {
+  "expire_ge": false,
+  "strict_token": true,
+  "adv_delay": 0
+ },
+ "start_cycle": 28,
+ "phase_cycles": [
+  189,
+  213
+ ],
+ "end_cycle": 566
+}

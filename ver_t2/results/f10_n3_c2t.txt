@@ -1,0 +1,86 @@
+# f10_n3_c2t
+config: N3 ph3 cr2(tile) sweep=sticky st=lost fixes=F1,F10,F2,F3,F4,F5,F6,F7,F8
+states=799367 edges=3128232 maxdepth=38 explore=83.2s
+max FIFO occupancy per link: 0->1:4, 0->2:4, 1->2:4, 1->0:4, 2->0:4, 2->1:4
+events: dup=32834, gift_dead_thief=5580, msglost_lost=115181, msglost_self=2499, sweep=72804, takeover=31988
+safety T-S1..T-S4 + loss classification: no violation
+
+task-loss events (task no longer held by any live mechanism):
+ - K1 owned by crashed tile, SNAPSHOT not yet sent: 104961 edges
+ - K1b owned by crashed tile, its successor link broken: 22164 edges
+ - K2 STEAL_RESP in FIFO of crashed tile: 29409 edges
+ - K4 STEAL_RESP sent to dead successor (DEAD not yet known): 6582 edges
+ - K5 held only in SHADOW of crashed tile (pending takeover): 13788 edges
+ - K5 in SNAPSHOT from dead pred in FIFO of crashed tile: 1992 edges
+
+  shortest example for [K1 owned by crashed tile, SNAPSHOT not yet sent], task g0:
+   1. T0 TILE CRASH
+   2. T1 WATCH TIMEOUT (pred dead) on T0: takeover OWN |= SHADOW&~DONE = {g0}, pred=2, queue DEAD(0)
+   3. T1 TILE CRASH
+
+  shortest example for [K1b owned by crashed tile, its successor link broken], task g2:
+   1. T0 TILE CRASH
+   2. T2 TILE CRASH
+
+  shortest example for [K2 STEAL_RESP in FIFO of crashed tile], task g1:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T1 recv STEAL_REQ(T0) from T0: victim gives g1, sends STEAL_RESP(T0,g1) -> T2 [ok]
+   5. T2 TILE CRASH
+
+  shortest example for [K4 STEAL_RESP sent to dead successor (DEAD not yet known)], task g1:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T2 TILE CRASH
+   5. T1 recv STEAL_REQ(T0) from T0: victim gives g1, sends STEAL_RESP(T0,g1) -> T2 [lost]
+
+  shortest example for [K5 held only in SHADOW of crashed tile (pending takeover)], task g0:
+   1. T0 TILE CRASH
+   2. T1 TILE CRASH
+
+  shortest example for [K5 in SNAPSHOT from dead pred in FIFO of crashed tile], task g2:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T1 core TASK -> grant g1
+   5. T1 recv STEAL_REQ(T0) from T0: no spare, forward -> T2 [ok]
+   6. T2 recv STEAL_REQ(T0) from T1: victim gives g2, sends STEAL_RESP(T0,g2) -> T0 [ok]
+   7. T0 recv STEAL_RESP(T0,g2) from T2: thief takes g2
+   8. T2 core TASK -> WAIT, starts steal: STEAL_REQ(T2) -> T0 [ok]
+   9. T0 recv STEAL_REQ(T2) from T2: no spare, forward -> T1 [ok]
+  10. T0 sends SNAPSHOT({g2}) -> T1 [ok]
+  11. T0 TILE CRASH
+  12. T1 TILE CRASH
+
+shortest trace to first "dup" event:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T1 recv STEAL_REQ(T0) from T0: victim gives g1, sends STEAL_RESP(T0,g1) -> T2 [ok]
+   5. T1 TILE CRASH
+   6. T2 recv STEAL_RESP(T0,g1) from T1: forward -> T0 [ok]
+   7. T0 recv STEAL_RESP(T0,g1) from T2: thief takes g1
+   8. T0 core TASK -> grant reserved g1
+   9. T2 WATCH TIMEOUT (pred dead) on T1: takeover OWN |= SHADOW&~DONE = {g1}, pred=0, queue DEAD(1)
+  10. T2 core TASK -> grant g1
+  11. T0 core DONE(g1) accepted
+  12. T2 core DONE(g1) accepted (DUPLICATE)
+
+shortest trace to first "sweep" event:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T1 TILE CRASH
+   5. T0 STEAL_TIMEOUT
+   6. T2 WATCH TIMEOUT (pred dead) on T1: takeover OWN |= SHADOW&~DONE = {g1}, pred=0, queue DEAD(1)
+   7. T2 sends DEAD(1) -> T0 [ok]
+   8. T0 recv DEAD(1,from 2) from T2: succ := T2 (skip link), own_dirty
+   9. T0 SWEEP: OWN |= {g1,g2}
+
+AG EF done (premise: a live tile with a working core; no further env events): HOLDS (0 bad states) [4.5s]
+states with a lost task: 97689, of which can still reach DONE: 97689
+weakly-fair non-progress SCCs: 0 (of 259796 non-trivial SCCs) [3.9s]
+  fair SCCs containing a lost task: 0; without a lost task: 0
+total 91.7s

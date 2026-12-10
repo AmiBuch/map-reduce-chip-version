@@ -1,0 +1,28 @@
+# s_n3_fw1
+config: N3 ph3 cr0 sweep=strict st=lost fwatch1
+states=4000002 edges=12303996 maxdepth=41 explore=314.7s TRUNCATED
+max FIFO occupancy per link: 0->1:4, 0->2:4, 1->2:4, 1->0:4, 2->0:4, 2->1:4
+events: dup=336242, sweep=135933, takeover=472833
+safety T-S1..T-S4 + loss classification: no violation
+no task-loss event
+
+shortest trace to first "dup" event:
+   1. T0 core TASK -> grant g0
+   2. T0 sends SNAPSHOT({g0}) -> T1 [ok]
+   3. T1 recv SNAPSHOT({g0}) from T0: SHADOW := {g0}
+   4. T1 FALSE WATCH TIMEOUT (pred alive) on T0: takeover OWN |= SHADOW&~DONE = {g0}, pred=2, queue DEAD(0)
+   5. T1 core TASK -> grant g0
+   6. T0 core DONE(g0) accepted
+   7. T1 core DONE(g0) accepted (DUPLICATE)
+
+shortest trace to first "sweep" event:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T1 core TASK -> grant g1
+   5. T1 recv STEAL_REQ(T0) from T0: no spare, forward -> T2 [ok]
+   6. T2 core TASK -> grant g2
+   7. T2 recv STEAL_REQ(T0) from T1: no spare, forward -> T0 [ok]
+   8. T0 recv STEAL_REQ(T0) from T2: own request back -> ring empty
+   9. T0 SWEEP: OWN |= {g1,g2}
+total 315.0s

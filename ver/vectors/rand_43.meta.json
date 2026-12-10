@@ -1,0 +1,29 @@
+{
+ "seed": 43,
+ "kinds": [
+  "good",
+  "abandoner",
+  "forger",
+  "abandoner"
+ ],
+ "cfg_ntasks": [
+  6,
+  10,
+  0,
+  0
+ ],
+ "crash_at": {},
+ "name": "rand_43",
+ "LEASE": 8,
+ "cycles": 141,
+ "semantics": {
+  "expire_ge": false,
+  "strict_token": true,
+  "adv_delay": 0
+ },
+ "start_cycle": 45,
+ "phase_cycles": [
+  74
+ ],
+ "end_cycle": 105
+}

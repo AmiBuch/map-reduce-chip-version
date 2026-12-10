@@ -1,0 +1,29 @@
+{
+ "seed": 49,
+ "kinds": [
+  "mixed",
+  "good",
+  "crash",
+  "dup"
+ ],
+ "cfg_ntasks": [
+  42,
+  0,
+  0,
+  0
+ ],
+ "crash_at": {
+  "2": 409
+ },
+ "name": "rand_49",
+ "LEASE": 8,
+ "cycles": 197,
+ "semantics": {
+  "expire_ge": false,
+  "strict_token": true,
+  "adv_delay": 0
+ },
+ "start_cycle": 53,
+ "phase_cycles": [],
+ "end_cycle": 179
+}

@@ -1,0 +1,9 @@
+== stage g
+  [1/4] g:wordcount-uniform-inf PASS cycles=184183 exp=0 mism=0 53.8s
+  [2/4] g:wordcount-skewed-inf PASS cycles=213854 exp=0 mism=0 62.0s
+  [3/4] g:sort-uniform-inf PASS cycles=443579 exp=0 mism=0 135.7s
+  [4/4] g:sort-skewed-inf PASS cycles=700779 exp=0 mism=0 201.7s
+== stage g done in 202 s
+== stage params
+  G = 7368 (sort-uniform-inf), L_ref = 15000
+== stage params done in 0 s

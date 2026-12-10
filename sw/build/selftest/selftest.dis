@@ -1,0 +1,71 @@
+
+build/selftest/selftest.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	ffb00093          	li	ra,-5
+   4:	00300113          	li	sp,3
+   8:	0020a1b3          	slt	gp,ra,sp
+   c:	0020b233          	sltu	tp,ra,sp
+  10:	ffc0a293          	slti	t0,ra,-4
+  14:	fff13313          	sltiu	t1,sp,-1
+  18:	4020d3b3          	sra	t2,ra,sp
+  1c:	0020d433          	srl	s0,ra,sp
+  20:	001114b3          	sll	s1,sp,ra
+  24:	4010d513          	srai	a0,ra,0x1
+  28:	000085b7          	lui	a1,0x8
+  2c:	80ff8637          	lui	a2,0x80ff8
+  30:	f0160613          	addi	a2,a2,-255 # 80ff7f01 <__global_pointer$+0x80ff6621>
+  34:	00c5a023          	sw	a2,0(a1) # 8000 <__global_pointer$+0x6720>
+  38:	00058683          	lb	a3,0(a1)
+  3c:	00158703          	lb	a4,1(a1)
+  40:	00258783          	lb	a5,2(a1)
+  44:	0025c803          	lbu	a6,2(a1)
+  48:	00259883          	lh	a7,2(a1)
+  4c:	0025d903          	lhu	s2,2(a1)
+  50:	00259123          	sh	sp,2(a1)
+  54:	0005a983          	lw	s3,0(a1)
+  58:	001581a3          	sb	ra,3(a1)
+  5c:	0005aa03          	lw	s4,0(a1)
+  60:	07400a93          	li	s5,116
+  64:	001a8a93          	addi	s5,s5,1
+  68:	000a8b67          	jalr	s6,s5
+
+0000006c <retpt>:
+  6c:	00001bb7          	lui	s7,0x1
+  70:	badb8b93          	addi	s7,s7,-1107 # bad <end+0xad1>
+
+00000074 <target>:
+  74:	06c00f13          	li	t5,108
+  78:	41eb0b33          	sub	s6,s6,t5
+  7c:	00000c93          	li	s9,0
+  80:	0020c463          	blt	ra,sp,88 <target+0x14>
+  84:	001c8c93          	addi	s9,s9,1
+  88:	0020e463          	bltu	ra,sp,90 <target+0x1c>
+  8c:	002c8c93          	addi	s9,s9,2
+  90:	00115463          	bge	sp,ra,98 <target+0x24>
+  94:	004c8c93          	addi	s9,s9,4
+  98:	0020f463          	bgeu	ra,sp,a0 <target+0x2c>
+  9c:	008c8c93          	addi	s9,s9,8
+  a0:	40110d33          	sub	s10,sp,ra
+  a4:	fff0cd93          	not	s11,ra
+  a8:	80000e37          	lui	t3,0x80000
+  ac:	fffe0e13          	addi	t3,t3,-1 # 7fffffff <__global_pointer$+0x7fffe71f>
+  b0:	001e0e13          	addi	t3,t3,1
+
+000000b4 <here>:
+  b4:	00000e97          	auipc	t4,0x0
+  b8:	0b400f13          	li	t5,180
+  bc:	41ee8eb3          	sub	t4,t4,t5
+  c0:	00500013          	li	zero,5
+  c4:	00000f93          	li	t6,0
+  c8:	0f00fc13          	andi	s8,ra,240
+  cc:	01c0df13          	srli	t5,ra,0x1c
+  d0:	00c0006f          	j	dc <end>
+  d4:	00001fb7          	lui	t6,0x1
+  d8:	badf8f93          	addi	t6,t6,-1107 # bad <end+0xad1>
+
+000000dc <end>:
+  dc:	00100073          	ebreak

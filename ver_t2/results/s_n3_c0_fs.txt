@@ -1,0 +1,57 @@
+# s_n3_c0_fs
+config: N3 ph3 cr0 sweep=strict st=lost fsusp
+states=344215 edges=1019487 maxdepth=45 explore=22.4s
+max FIFO occupancy per link: 0->1:4, 0->2:0, 1->2:4, 1->0:0, 2->0:4, 2->1:0
+events: dup=7590, fsusp=76422, sweep=12426
+safety T-S1..T-S4 + loss classification: no violation
+no task-loss event
+
+shortest trace to first "dup" event:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T1 core TASK -> grant g1
+   5. T1 recv STEAL_REQ(T0) from T0: no spare, forward -> T2 [ok]
+   6. T2 core TASK -> grant g2
+   7. T2 recv STEAL_REQ(T0) from T1: no spare, forward -> T0 [ok]
+   8. T0 recv STEAL_REQ(T0) from T2: own request back -> ring empty
+   9. T0 SWEEP: OWN |= {g1,g2}
+  10. T0 core TASK -> grant g1
+  11. T0 core DONE(g1) accepted
+  12. T1 core DONE(g1) accepted (DUPLICATE)
+
+shortest trace to first "sweep" event:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T1 core TASK -> grant g1
+   5. T1 recv STEAL_REQ(T0) from T0: no spare, forward -> T2 [ok]
+   6. T2 core TASK -> grant g2
+   7. T2 recv STEAL_REQ(T0) from T1: no spare, forward -> T0 [ok]
+   8. T0 recv STEAL_REQ(T0) from T2: own request back -> ring empty
+   9. T0 SWEEP: OWN |= {g1,g2}
+
+AG EF done (premise: a live tile with a working core; no further env events): HOLDS (0 bad states) [1.2s]
+states with a lost task: 0, of which can still reach DONE: 0
+weakly-fair non-progress SCCs: 9 (of 68703 non-trivial SCCs) [1.6s]
+  fair SCCs containing a lost task: 0; without a lost task: 9
+
+[fair non-progress cycle WITHOUT a lost task]
+stem to fair non-progress cycle (SCC size 5670):
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T1 core TASK -> grant g1
+   5. T1 core DONE(g1) accepted
+   6. T1 core TASK -> WAIT, starts steal: STEAL_REQ(T1) -> T2 [ok]
+   7. T2 recv STEAL_REQ(T1) from T1: victim gives g2, sends STEAL_RESP(T1,g2) -> T0 [ok]
+   8. T2 core TASK -> WAIT, starts steal: STEAL_REQ(T2) -> T0 [ok]
+  DONE={g0,g1} phase=0 lost={}
+  T0: core idle OWN={} lease=- SHADOW={} dirty=1 succ=1 pred=2 steal=WAIT res=none known=0b0 adopted=0b0
+  T1: core idle OWN={} lease=- SHADOW={} dirty=1 succ=2 pred=0 steal=WAIT res=none known=0b0 adopted=0b0
+  T2: core idle OWN={} lease=- SHADOW={} dirty=1 succ=0 pred=1 steal=WAIT res=none known=0b0 adopted=0b0
+  link 0->1: STEAL_REQ(T0)
+  link 2->0: STEAL_RESP(T1,g2), STEAL_REQ(T2)
+cycle (repeats for ever):
+   1. T0 core TASK -> WAIT
+total 25.2s

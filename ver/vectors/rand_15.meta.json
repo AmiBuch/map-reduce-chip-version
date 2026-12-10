@@ -1,0 +1,29 @@
+{
+ "seed": 15,
+ "kinds": [
+  "slow",
+  "forger",
+  "crash",
+  "hb"
+ ],
+ "cfg_ntasks": [
+  0,
+  1,
+  0,
+  0
+ ],
+ "crash_at": {
+  "2": 45
+ },
+ "name": "rand_15",
+ "LEASE": 12,
+ "cycles": 70,
+ "semantics": {
+  "expire_ge": false,
+  "strict_token": true,
+  "adv_delay": 0
+ },
+ "start_cycle": 47,
+ "phase_cycles": [],
+ "end_cycle": 47
+}

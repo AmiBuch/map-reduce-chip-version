@@ -1,0 +1,31 @@
+{
+ "seed": 292,
+ "kinds": [
+  "crash",
+  "abandoner",
+  "good",
+  "hb"
+ ],
+ "cfg_ntasks": [
+  21,
+  23,
+  0,
+  0
+ ],
+ "crash_at": {
+  "0": 970
+ },
+ "name": "rand_292",
+ "LEASE": 12,
+ "cycles": 222,
+ "semantics": {
+  "expire_ge": false,
+  "strict_token": true,
+  "adv_delay": 0
+ },
+ "start_cycle": 34,
+ "phase_cycles": [
+  128
+ ],
+ "end_cycle": 195
+}

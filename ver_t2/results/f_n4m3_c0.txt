@@ -1,0 +1,8 @@
+# f_n4m3_c0
+config: N4 ph3 cr0 sweep=sticky st=lost fixes=F1,F2,F3,F4,F5,F6,F7,F8
+states=4000002 edges=12609827 maxdepth=26 explore=254.2s TRUNCATED
+max FIFO occupancy per link: 0->1:4, 0->2:0, 1->2:4, 1->3:0, 2->3:4, 2->0:0, 3->0:4, 3->1:0
+events: 
+safety T-S1..T-S4 + loss classification: no violation
+no task-loss event
+total 254.5s

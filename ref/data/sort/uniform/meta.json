@@ -1,0 +1,13 @@
+{
+ "job": "sort",
+ "variant": "uniform",
+ "seed": 552,
+ "desc": "uniform random values",
+ "class_counts": [
+  1074,
+  972,
+  1038,
+  1012
+ ],
+ "golden_words": 8196
+}

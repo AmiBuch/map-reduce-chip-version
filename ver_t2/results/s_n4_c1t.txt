@@ -1,0 +1,65 @@
+# s_n4_c1t
+config: N4 ph4 cr1(tile) sweep=strict st=lost
+states=4000001 edges=13025789 maxdepth=18 explore=313.4s TRUNCATED
+max FIFO occupancy per link: 0->1:4, 0->2:4, 1->2:4, 1->3:4, 2->3:4, 2->0:4, 3->0:4, 3->1:4
+events: dup=33828, gift_dead_thief=46308, msglost_lost=743427, sweep=234115, takeover=360387
+safety T-S1..T-S4 + loss classification: no violation
+
+task-loss events (task no longer held by any live mechanism):
+ - K1 owned by crashed tile, SNAPSHOT not yet sent: 144893 edges
+ - K2 STEAL_RESP in FIFO of crashed tile: 217141 edges
+ - K3 STEAL_RESP in flight to crashed thief: 130349 edges
+ - K3b victim gives task to a dead thief: 29686 edges
+ - K4 STEAL_RESP sent to dead successor (DEAD not yet known): 89099 edges
+
+  shortest example for [K1 owned by crashed tile, SNAPSHOT not yet sent], task g0:
+   1. T0 TILE CRASH
+
+  shortest example for [K2 STEAL_RESP in FIFO of crashed tile], task g1:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T1 recv STEAL_REQ(T0) from T0: victim gives g1, sends STEAL_RESP(T0,g1) -> T2 [ok]
+   5. T2 TILE CRASH
+
+  shortest example for [K3 STEAL_RESP in flight to crashed thief], task g1:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T1 recv STEAL_REQ(T0) from T0: victim gives g1, sends STEAL_RESP(T0,g1) -> T2 [ok]
+   5. T0 TILE CRASH
+
+  shortest example for [K3b victim gives task to a dead thief], task g1:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T0 TILE CRASH
+   5. T1 recv STEAL_REQ(T0) from T0: victim gives g1, sends STEAL_RESP(T0,g1) -> T2 [ok]
+
+  shortest example for [K4 STEAL_RESP sent to dead successor (DEAD not yet known)], task g1:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T2 TILE CRASH
+   5. T1 recv STEAL_REQ(T0) from T0: victim gives g1, sends STEAL_RESP(T0,g1) -> T2 [lost]
+
+shortest trace to first "dup" event:
+   1. T0 core TASK -> grant g0
+   2. T1 core TASK -> grant g1
+   3. T1 core DONE(g1) accepted
+   4. T1 core TASK -> WAIT, starts steal: STEAL_REQ(T1) -> T2 [ok]
+   5. T2 TILE CRASH
+   6. T1 STEAL_TIMEOUT
+   7. T1 SWEEP: OWN |= {g0,g2,g3}
+   8. T1 core TASK -> grant g0
+   9. T0 core DONE(g0) accepted
+  10. T1 core DONE(g0) accepted (DUPLICATE)
+
+shortest trace to first "sweep" event:
+   1. T0 core TASK -> grant g0
+   2. T0 core DONE(g0) accepted
+   3. T0 core TASK -> WAIT, starts steal: STEAL_REQ(T0) -> T1 [ok]
+   4. T1 TILE CRASH
+   5. T0 STEAL_TIMEOUT
+   6. T0 SWEEP: OWN |= {g1,g2,g3}
+total 313.8s

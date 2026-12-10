@@ -1,0 +1,13 @@
+# f_n3_c0_fs
+config: N3 ph3 cr0 sweep=sticky st=lost fsusp fixes=F1,F2,F3,F4,F5,F6,F7,F8
+states=737368 edges=2429214 maxdepth=50 explore=60.8s
+max FIFO occupancy per link: 0->1:4, 0->2:0, 1->2:4, 1->0:0, 2->0:4, 2->1:0
+events: fsusp=85140
+safety T-S1..T-S4 + loss classification: no violation
+no task-loss event
+
+AG EF done (premise: a live tile with a working core; no further env events): HOLDS (0 bad states) [3.0s]
+states with a lost task: 0, of which can still reach DONE: 0
+weakly-fair non-progress SCCs: 0 (of 323403 non-trivial SCCs) [4.2s]
+  fair SCCs containing a lost task: 0; without a lost task: 0
+total 68.0s
