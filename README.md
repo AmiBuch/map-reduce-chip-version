@@ -7,6 +7,8 @@ Four copies of an RV32I processor, built for ECE 552 Project 7, run MapReduce jo
 
 Headline results (all in simulation): several hundred fault-injected runs, every one bit-exact, including runs where 3 of the 4 cores died. The fault-tolerance logic adds no cycles when nothing fails, and four cores run 3.8 to 3.9 times faster than one.
 
+The exact behaviour of the hardware (memory map, scheduler registers, software rules, ring protocol) is specified in [`docs/`](docs/).
+
 ---
 
 ## 1. What you need
@@ -165,7 +167,7 @@ python3 scripts/camp/runner.py pilot     # G, scaling, overhead, idle tails, pil
 python3 scripts/camp/runner.py full      # crash campaign, lease sweep, stragglers
 python3 scripts/camp/analyze.py          # -> results/t1/summary.md
 python3 scripts/t2/compare.py --jobs 4   # tier 1 vs tier 2 -> results/t2/compare.jsonl
-python3 report/make_figures.py           # -> report/*.pdf (needs matplotlib)
+python3 scripts/make_figures.py          # -> results/figures/*.pdf (needs matplotlib)
 ```
 
 The runner is resumable and skips runs that are already recorded. The recorded results are already in `results/t1/` and `results/t2/`.
@@ -189,6 +191,7 @@ The build fails on any instruction outside RV32I, any helper-library call, any m
 
 | Folder | Contents |
 | --- | --- |
+| `docs/` | specifications: `SPEC.md` (system and tier 1 scheduler), `SPEC_T2.md` (tier 2 ring protocol), `SPEC_EXT.md` (the unfinished extension) |
 | `rtl/core/` | copy of the Project 7 core with one added, default-off parameter that sends accesses with address bit 31 past the data cache |
 | `rtl/mc/` | tier 1: memory system, port queues, arbiters, central scheduler (`mc_sched.v`), top level (`mc_top.v`) |
 | `rtl/t2/` | tier 2: ring of queue units (`mc_ring.v`) and its top level |
@@ -197,8 +200,8 @@ The build fails on any instruction outside RV32I, any helper-library call, any m
 | `ref/` | input generator, golden models, and the 4-core instruction-set simulator (`iss.py`) |
 | `ver/` | independent cycle-level reference model of the tier 1 scheduler and its test vectors |
 | `ver_t2/` | explicit-state model checker for the tier 2 ring protocol |
-| `scripts/` | runners for every test, campaign and comparison |
-| `results/` | raw (`*.jsonl`) and summarised (`summary.md`) measurements |
+| `scripts/` | runners for every test, campaign and comparison, and `make_figures.py` for the report figures |
+| `results/` | raw (`*.jsonl`) and summarised (`summary.md`) measurements, and the report figures (`figures/`) |
 | `rtl/ext/`, `scripts/ext/` | an *unfinished, unverified* extension for cores that compute wrong values; not used by anything above |
 
 
